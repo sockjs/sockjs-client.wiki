@@ -1,4 +1,3 @@
-
 The idea of 'realtime web' or messaging using web browsers has been
 around for quite some time. First it was called 'long-polling', then
 'Comet', the latest incarnation is named 'WebSockets'.
