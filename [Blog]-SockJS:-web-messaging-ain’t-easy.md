@@ -1,3 +1,5 @@
+(Article also published on [RabbitMQ blog](http://www.rabbitmq.com/blog/2011/08/22/sockjs-web-messaging-aint-easy/))
+
 The idea of 'realtime web' or messaging using web browsers has been
 around for quite some time. First it was called 'long-polling', then
 'Comet', the latest incarnation is named 'WebSockets'.
