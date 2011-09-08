@@ -1,5 +1,3 @@
-(Article also published on [RabbitMQ blog](http://www.rabbitmq.com/blog/2011/08/22/sockjs-web-messaging-aint-easy/))
-
 The idea of 'realtime web' or messaging using web browsers has been
 around for quite some time. First it was called 'long-polling', then
 'Comet', the latest incarnation is named 'WebSockets'.
@@ -157,3 +155,6 @@ goal is to create a generic messaging framework for web apps, but it's
 not going to be easy. It'll take a lot of work and many failed
 attempts. That's why it's so important to have a stable, well
 designed, reusable transport layer handy.
+
+
+(Article also published on [RabbitMQ blog](http://www.rabbitmq.com/blog/2011/08/22/sockjs-web-messaging-aint-easy/))
