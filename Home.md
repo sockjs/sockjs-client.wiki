@@ -1,1 +1,2 @@
- * [[Blog] SockJS - web messaging ain't easy](https://github.com/majek/sockjs-client/wiki/%5BBlog%5D-SockJS:-web-messaging-ain%E2%80%99t-easy)
+ * [[Article] SockJS - web messaging ain't easy](https://github.com/majek/sockjs-client/wiki/%5BBlog%5D-SockJS:-web-messaging-ain%E2%80%99t-easy)
+ * [[Article]SockJS - WebSocket emulation done right](https://github.com/majek/sockjs-client/wiki/%5BBlog%5D-SockJS:-WebSocket-emulation-done-right)
