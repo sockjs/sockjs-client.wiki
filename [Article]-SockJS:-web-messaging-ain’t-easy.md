@@ -1,5 +1,5 @@
-SockJS: web messaging ain’t easy
-================================
+SockJS - web messaging ain’t easy
+=================================
 
 The idea of 'realtime web' or messaging using web browsers has been
 around for quite some time. First it was called 'long-polling', then
