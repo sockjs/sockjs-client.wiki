@@ -6,11 +6,11 @@ SockJS - WebSocket emulation done right
 WebSocket technology is catching up, but it will take a while before
 all browsers support it.
 
-In the mean time there are loads of projects that aim to substitute
+In the meantime there are loads of projects that aim to substitute for
 WebSockets and enable 'realtime' capabilities for web apps. But all
-attempts solve only a part of the general problem, and yet there isn't
-any single solution that works, is scalable and doesn't require
-special deployment tricks.
+attempts solve only a part of the general problem, and there isn't any
+single solution that works, is scalable and doesn't require special
+deployment tricks.
 
 <center>
 ![Sock](sockjs-logo-128.png)
@@ -30,7 +30,7 @@ SockJS has ambitious goals:
  * Transports must fall back gracefully in case of restrictive proxies.
  * Connection establishment should be fast.
  * No Flash on the client side, Javascript only.
- * Client-side Javascript must be reasonably tested.
+ * Client-side Javascript must be reasonably well tested.
  * Additionally the server side code should be simple, in order to
    lower the cost of writing servers for different languages.
 
@@ -40,18 +40,18 @@ Simple APIs
 
 It may sound obvious, but the
 [WebSocket API](http://dev.w3.org/html5/websockets/) is actually quite
-good. It's an effect of a tremendous effort lead by Ian Hickson and
+good. It's an effect of a tremendous effort led by Ian Hickson and
 others. It's shouldn't be forgotten that there were earlier, less
 successful attempts to
-[achieve similar thing](http://dev.w3.org/html5/eventsource/) -
-WebSockets API wasn't developed in the void.
+[achieve a similar thing](http://dev.w3.org/html5/eventsource/) -
+the WebSockets API wasn't developed in the void.
 
 Yet, I haven't seen any Javascript library that tries to emulate this
 API closely. Early
 [Socket.io](https://github.com/learnboost/socket.io) attempted that,
-but it evolved quite far away by now.
+but it has evolved quite far away by now.
 
-WebSocket doesn't define server side API, but it's easy to come up
+WebSocket doesn't define a server side API, but it's easy to come up
 with a scheme with similar ideology and abstractions as the client
 side.
 
@@ -63,21 +63,21 @@ SockJS does support cross-domain communication out of the box. You
 can, and should, isolate SockJS server and host it on a different
 domain than your main web site. There are multiple advantages of this
 approach and, frankly speaking, it's just the only sane deployment
-way.
+strategy.
 
 
 Load balancing story
 --------------------
 
 Single SockJS server capacity is finite. If you are anticipating that
-a single server will not be enough for your needs - take a look at few
+a single server will not be enough for your needs - take a look at the
 scaling scenarios below.
 
 ### Use multiple domains for SockJS servers
 
 The simplest solution is just to put every SockJS server under a
 different domain name, for example `sockjs1.example.com` and
-`sockjs2.example.com`, and allow clients to pick server randomly.
+`sockjs2.example.com`, and allow clients to pick a server randomly.
 
 ### Use a WebSocket-capable load balancer
 
@@ -91,12 +91,12 @@ which can be a good starting point.
 
 This is not a preferred solution, but it's possible to run scalable
 SockJS even in environments where the load balancer doesn't support
-WebSocket. Shared hosting providers are like that - for example
+WebSockets. Shared hosting providers are like that - for example
 [CloudFoundry](http://cloudfoundry.com). In order to make connection
 establishment faster you can disable WebSocket protocol both on the
 client and server side.
 
-In such environment load balancer must forward all requests for a
+In such an environment load balancer must forward all requests for a
 single SockJS session to a single SockJS server - the load balancer
 must support sticky sessions (session affinity) in one of two
 variants:
@@ -104,14 +104,14 @@ variants:
  * Prefix-based sticky sessions. All requests to SockJS are prefixed
    with a session id. Good loadbalancers may use that as a clue for
    session-affinity algorithms (for example HAProxy can do it).
- * `JSESSIONID` cookie sticky sessions. By default SockJS server is
-   setting this cookie. Some load balancers understand that cookie and
+ * `JSESSIONID` cookie sticky sessions. By default SockJS server sets
+   this cookie. Some load balancers understand that cookie and
    enable session stickyness (for example this is the case for
    CloudFoundry).
 
 
-Transport protocols must support cross-domain, restrictive proxies and old browsers
-------------------------------------------------------------------------------------
+Robust transport protocols
+--------------------------
 
 <center>
 ![Sock](sockjs-transport.png)
@@ -119,10 +119,13 @@ Transport protocols must support cross-domain, restrictive proxies and old brows
 
 
 Apart from native WebSockets, SockJS comes with the support for few
-carefully chosen transport protocols. The basic idea is that there
-should be a decent streaming and polling protocol for every browser.
-This assumption means that there are three ways every browser can
-connect:
+carefully chosen transport protocols, and all of them support
+cross-domain communication.
+
+The basic idea is that there should be a decent streaming and polling
+protocol for every browser. The polling ones must work work in
+environments with restrictive proxies and support old browsers. There
+are three ways every browser can establish connection:
 
 ### Native WebSocket
 
@@ -139,7 +142,7 @@ Streaming protocols supported by SockJS are based on http 1.1 chunking
 - it allows browser to receive a single http response in many parts.
 A great example of streaming protocol is
 [EventSource](http://dev.w3.org/html5/eventsource/) or streaming over
-XHR (ajax). Messages sent from the browser are delivered using another
+XHR (ajax). Messages sent from the browser are posted using another
 XHR request.
 
 Every browser supports a different set of streaming protocols and they
@@ -152,11 +155,11 @@ browsers (with the exception of IE7).
 ### Polling transport
 
 SockJS supports few good-old polling protocols for ancient browsers
-(including IE7). Unfortunately this techniques are quite slow, but
+(including IE7). Unfortunately these techniques are quite slow, but
 there is not much that can done about it.
 
 Polling transports can also be used in situations where proxy on the
-client side doesn't support not only WebSockets but also http chunking
+client side doesn't support WebSockets nor http chunking
 - it is required for the streaming protocols.
 
 
@@ -164,13 +167,13 @@ Connection establishment should be fast
 ---------------------------------------
 
 Opening SockJS connection should be fast, in some deployments it may
-be necessary to establish a SockJS connection for in every http page
+be necessary to establish a SockJS connection on every http page the
 user visits.
 
-If the browser supports it SockJS first tries to open native WebSocket
+If the browser supports it SockJS first tries to open a native WebSocket
 connection. Depending on a network and server setup it may work or
 fail. The failure should happen quite fast, unless the client is
-behind a very misbehaving proxy - in such case it can take up to 5
+behind a badly misbehaving proxy - in such case it can take up to 5
 seconds to timeout.
 
 After WebSocket transport is ruled out, SockJS opens XHR request that
@@ -178,9 +181,9 @@ intends to check if chunking is supported by the proxy. It's not that
 unusual to meet proxies that don't support http chunking. Running
 streaming protocol in such environment will fail with a timeout.
 
-If chunking is working fine, SockJS chooses best streaming protocol
-supported by the browser. In the other case, polling transports are
-used.
+If chunking is working fine, SockJS chooses the best streaming
+protocol supported by the browser. In the other case, polling
+transports are used.
 
 All that, depending on the browser, can take between 3 or 4 round trip
 times from the browser to the server, plus a DNS request. Unless
@@ -219,14 +222,14 @@ quite simple and we're working on making it even more obvious.
 
 We do intend to support at least Node and Erlang servers and we would
 be pleased to see Python and Ruby implementations as well. SockJS is
-inteded to be polyglot.
+intended to be polyglot.
 
 
 Summary
 -------
 
-SockJS is quite young and there are loads of work remaining to be
-done, but we believe it is stable enough for real applications. If
-you're planning on doing realtime web apps, give it a try!
+SockJS is quite young and there is loads of work remaining to be done,
+but we believe it is stable enough for real applications. If you're
+planning on doing realtime web apps, give it a try!
 
 
