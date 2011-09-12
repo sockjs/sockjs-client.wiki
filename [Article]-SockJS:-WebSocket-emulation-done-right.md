@@ -1,4 +1,3 @@
-
 SockJS - WebSocket emulation done right
 =======================================
 
