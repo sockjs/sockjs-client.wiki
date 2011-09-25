@@ -15,8 +15,8 @@ deployment tricks.
 </center>
 
 That's why a new project
-[was born](https://github.com/majek/sockjs-client/wiki/%5BBlog%5D-SockJS:-web-messaging-ain%E2%80%99t-easy):
-[SockJS](https://github.com/majek/sockjs-client) - yet another
+[was born](https://github.com/sockjs/sockjs-client/wiki/%5BBlog%5D-SockJS:-web-messaging-ain%E2%80%99t-easy):
+[SockJS](https://github.com/sockjs/sockjs-client) - yet another
 WebSocket emulation library, but this time done right.
 
 SockJS has ambitious goals:
@@ -82,7 +82,7 @@ different domain name, for example `sockjs1.example.com` and
 You can choose to host all the SockJS traffic under one domain and use
 a decent WebSocket-capable load balancer to split the traffic. There
 is
-[a sample HAProxy configuration file](https://github.com/majek/sockjs-node/blob/master/examples/haproxy.cfg)
+[a sample HAProxy configuration file](https://github.com/sockjs/sockjs-node/blob/master/examples/haproxy.cfg)
 which can be a good starting point.
 
 ### Use almost any load balancer
