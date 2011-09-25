@@ -110,7 +110,7 @@ deployed. All that without defining the messaging model, please.
 
 
 Here is my reply:
-[SockJS](https://github.com/majek/sockjs-client#readme) - a library
+[SockJS](https://github.com/sockjs/sockjs-client#readme) - a library
 with WebSockets-like API that focuses only on the transport
 layer. Although project is young, in my opinion it's already better
 than other libraries like that.
@@ -119,9 +119,9 @@ than other libraries like that.
 The project is split in two parts:
 
  - Browser JavaScript library:
-   [SockJS-client](https://github.com/majek/sockjs-client#readme)
+   [SockJS-client](https://github.com/sockjs/sockjs-client#readme)
  - Server-side component for node:
-   [SockJS-node](https://github.com/majek/sockjs-node#readme)
+   [SockJS-node](https://github.com/sockjs/sockjs-node#readme)
 
 
 If you want to see it running, here are a few live deployments hosting
