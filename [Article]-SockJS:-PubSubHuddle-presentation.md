@@ -10,20 +10,20 @@ applications using them.
 ![Sock](huddle4.png)
 </center>
 
-I present the evolution of simple shared-nothing architecture and I
+In the presentation I present the evolution of simple shared-nothing architecture and I
 try to explain why, in order to use web messaging, the website
 architecture should be truly asynchronous on every stage.
 
 All that is an attempt to express a rationale for the
 [SockJS project](https://github.com/sockjs/sockjs-client).  Actually,
 the full story behind SockJS is much deeper, but probably nobody cares
-about every detail, I guess.
+about every detail, I am guessing.
 
 The presentation is available here:
 
  * [PubSubHuddle - Realtime Web PDF](pubsubhuddle-realtime-web.pdf) (5MiB) [(Scribd)](http://www.scribd.com/doc/66379391) 
 
-The slides are rather brief, in order to understand them you might
+The slides are rather terse, in order to understand them you may
 want to listen to the talk:
 
  * [Skills Matter recording](http://skillsmatter.com/podcast/nosql/marek-majkowski-talk)
