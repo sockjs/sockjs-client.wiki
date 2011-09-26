@@ -21,8 +21,7 @@ about every detail, I guess.
 
 The presentation is available here:
 
- * [PubSubHuddle - Realtime Web](pubsubhuddle-realtime-web.pdf) (5MiB)
- * [PubSubHuddle - Realtime Web - Scribd](http://www.scribd.com/doc/66379391)
+ * [PubSubHuddle - Realtime Web PDF](pubsubhuddle-realtime-web.pdf)[(Scribd)](http://www.scribd.com/doc/66379391) (5MiB)
 
 The slides are rather brief, in order to understand them you might
 want to listen to the talk:
