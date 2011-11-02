@@ -36,11 +36,11 @@ at least for few minutes:
 
 If you're interested in technology feel free
 [to take a look at the sources](https://github.com/sockjs/sockjs-mud). Also,
-as the project is using Django ORM you can take a look at
-[Django Admin](http://mud.sockjs.org/admin) (user: guest, pass: guest)
-where you can add new locations. Unfortunately there isn't a simple
-way of restricting Django Admin users, so you can't see other
-things. But you can take a look at the
+as the project is using Django ORM you can add new locations using
+[Django Admin](http://mud.sockjs.org/admin) (user: guest, pass:
+guest), unleash your creativity! Unfortunately there isn't a simple
+way of restricting Django Admin users, so you can't see what you
+added. You may also want to take a look at the
 [initial database fixture](https://github.com/sockjs/sockjs-mud/blob/master/mud/initial_data.json).
 
 Here's a diagram illustrating the architecture of this demo:
