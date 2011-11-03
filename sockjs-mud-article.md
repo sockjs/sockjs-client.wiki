@@ -8,7 +8,7 @@ explaining
 but what can you present if you are just a boring technologist, with
 no design skills whatsoever?
 
-With hard question like that it's always good to open a history book
+With questions like that it's always good to open a history book
 and review previous generation of computer geeks with no artistic
 skills, what were they doing? They were playing geeky computer games,
 and in the world of consoles and green text
