@@ -12,7 +12,7 @@ With questions like that it's always good to open a history book
 and review previous generation of computer geeks with no artistic
 skills. What were they doing? On consoles with green letters
 they were playing geeky computer games,
-[MUDs (Multi User Doungens)](http://en.wikipedia.org/wiki/MUD) were
+[MUDs (Multi User Dungeons)](http://en.wikipedia.org/wiki/MUD) were
 especially popular.
 
 Hey, we can do that!
@@ -29,7 +29,7 @@ But it aint a normal MUD, it's a unique one:
 
 
 So, forget the 21st century and dive into an ancient world of dragons,
-at least for few minutes:
+at least for a few minutes:
 
  * [http://mud.sockjs.org](http://mud.sockjs.org)
 
@@ -49,5 +49,5 @@ Here's a diagram illustrating the architecture of this demo:
 
 As you can see it's quite simple, and it follows one of the
 recommended SockJS deployment models. It should be possible to
-horizontally scale it, although this game is only a toy and we haven't
+scale it horizontally, although this game is only a toy and we haven't
 really tested that.
