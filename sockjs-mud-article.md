@@ -11,8 +11,9 @@ no design skills whatsoever?
 With questions like that it's always good to open a history book
 and review previous generation of computer geeks with no artistic
 skills. What were they doing? On consoles with green letters
-they were playing geeky computer games, especially
-[the MUDs (Multi User Doungens)](http://en.wikipedia.org/wiki/MUD).
+they were playing geeky computer games,
+[MUDs (Multi User Doungens)](http://en.wikipedia.org/wiki/MUD) were
+especially popular.
 
 Hey, we can do that!
 
