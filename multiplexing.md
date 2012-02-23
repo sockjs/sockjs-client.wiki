@@ -4,7 +4,7 @@ How to compose apps using WebSockets
 Or: How to do proper multiplexing on WebSockets or on SockJS
 ------------------------------------------------------------
 
-As you may know, WebSockets are a cool new, HTML5 technology which
+As you may know, WebSockets are a cool new HTML5 technology which
 allows you to asynchronously send and receive messages. Our
 compatibility layer - [SockJS](http://sockjs.org) - emulates it and
 will work even on old browsers or behind proxies.
@@ -22,13 +22,13 @@ than one connection at a time to a single server.
 
 This problem is real and worth solving. Let me rephrase it:
 
-> Assuming you can have only a single SockJS connection to a given
+> Assuming you can have only a single connection to a given
 > host, and multiple modules wanting to send and receive data, what do
 > you do?
 
 
 You need [multiplexing](http://en.wikipedia.org/wiki/Multiplexing):
-combining data from multiple modules into a single connection. The
+combining data from multiple sources into a single connection. The
 next question is what API do you use; how do you expose multiplexing
 in the code?
 
@@ -37,7 +37,7 @@ The Socket.io way
 -----------------
 
 Socket.io has an API that attempts to solve this problem, it calls
-this 'namespaces'. Here's an example client (browser) code:
+this 'namespaces'. Here's some example client (browser) code:
 
     var chat = io.connect('http://localhost/chat');
     chat.on('connect', function () {
@@ -53,7 +53,6 @@ I think this API is quite confusing - under the hood Socket.io is
 opening only a single connection, but reading the code gives us a
 different story.
 
-
 The SockJS way
 --------------
 
@@ -62,8 +61,8 @@ like a WebSocket object, it behaves like one. Nothing surprising.
 
 So how to solve the mutliplexing problem?
 
-It's usually a good idea to avoid inventing new API's, if possible try
-using already established ones. Why not present each multiplexing
+It's usually a good idea to avoid inventing new APIs if possible, by
+using already established ones. Why not present each multiplexed
 channel as a WebSocket object?
 
 What I'm suggesting is quite simple - you take a real SockJS (or
@@ -80,16 +79,14 @@ out.
 This approach is better than what Socket.io proposes - you can create
 code that just relies on a native WebSocket API. Later on, when the
 need arises, you can just pass a fake WebSocket object instead of real
-one.
-
-In other words: it composes. Problem solved.
+one. In other words: it composes. Problem solved.
 
 
 Implementation
 --------------
 
 If previously in the browser you were using a single SockJS
-connection, like that:
+connection, like this:
 
     var sockjs = new SockJS('/echo');
 
@@ -109,8 +106,8 @@ events.
 [about 60 lines of javascript](https://github.com/sockjs/sockjs-node/blob/dev/examples/multiplex/multiplex.js))
 
 
-Similarly the server side - it normally uses a usual "net.Server" and
-"Stream" node API's:
+Similarly the server side - it normally uses the usual "net.Server" and
+"Stream" node APIs:
 
     var service = sockjs.createServer();
 
@@ -122,8 +119,8 @@ After a change:
     var fake_service_1 = multiplexer.registerChannel('ann');
     var fake_service_2 = multiplexer.registerChannel('bob');
 
-Again 'fake' objects will do the usual thing, they will emit
-'connected' message when a user subscribed to this particular channel
+Again 'fake' objects will do the usual thing, they will emit a
+'connected' event when a user subscribed to this particular channel
 arrives.
 
 (The underlying multiplexer code
@@ -133,10 +130,10 @@ arrives.
 Final thoughts
 --------------
 
-It's worth emphasizing that this approach does compose. Any module
-can take a fake WebSocket object and repeat the trick - get more
+It's worth emphasising that this approach really does compose. Any module
+can take a fake WebSocket object and repeat the trick to get more
 second-layer fake WebSockets objects.
 
 Instead of inventing new API's, just create code that relies on a
 WebSocket instance passed to the constructor. That'll all you really
-need to create a composable code using WebSockets!
+need to create composable code using WebSockets!
