@@ -126,6 +126,12 @@ arrives.
 (The underlying multiplexer code
 [is not very complex either](https://github.com/sockjs/sockjs-node/blob/dev/examples/multiplex/multiplex_server.js))
 
+If you want to see the multiplexer code in action:
+
+  * [Server snippet](https://github.com/sockjs/sockjs-node/blob/dev/examples/multiplex/server.js#L13-36)
+  * [Client snippet](https://github.com/sockjs/sockjs-node/blob/dev/examples/multiplex/server.js#L13-36)
+  * Live code: http://sockjs-multiplex.cloudfoundry.com/
+
 
 Final thoughts
 --------------
