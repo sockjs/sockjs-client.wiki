@@ -1,5 +1,5 @@
 How to compose apps using WebSockets
-====================================
+=====================================
 
 Or: How to do proper multiplexing on WebSockets or on SockJS
 ------------------------------------------------------------
