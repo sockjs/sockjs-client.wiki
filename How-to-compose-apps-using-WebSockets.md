@@ -59,7 +59,7 @@ The SockJS way
 As opposed to Socket.io, SockJS doesn't have any magical API. It looks
 like a WebSocket object, it behaves like one. Nothing surprising.
 
-So how to solve the mutliplexing problem?
+So how to solve the multiplexing problem?
 
 It's usually a good idea to avoid inventing new APIs if possible, by
 using already established ones. Why not present each multiplexed
