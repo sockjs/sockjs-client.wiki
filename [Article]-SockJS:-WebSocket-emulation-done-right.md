@@ -121,7 +121,7 @@ carefully chosen transport protocols, and all of them support
 cross-domain communication.
 
 The basic idea is that there should be a decent streaming and polling
-protocol for every browser. The polling ones must work work in
+protocol for every browser. The polling ones must work in
 environments with restrictive proxies and support old browsers. There
 are three ways every browser can establish connection:
 
