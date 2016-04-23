@@ -39,7 +39,7 @@ Simple APIs
 It may sound obvious, but the
 [WebSocket API](http://dev.w3.org/html5/websockets/) is actually quite
 good. It's an effect of a tremendous effort led by Ian Hickson and
-others. It's shouldn't be forgotten that there were earlier, less
+others. It shouldn't be forgotten that there were earlier, less
 successful attempts to
 [achieve a similar thing](http://dev.w3.org/html5/eventsource/) -
 the WebSockets API wasn't developed in the void.
